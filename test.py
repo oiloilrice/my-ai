@@ -55,7 +55,7 @@ for msg in st.session_state.messages:
     elif msg["role"] == "assistant":
         st.chat_message("assistant").write(msg["content"])
 
-prompt = st.chat_input("在这篇长文里，你想问点什么？(试试别用原词)")
+prompt = st.chat_input("你尽管问，答不上算我输")
 
 if prompt:
     st.chat_message("user").write(prompt)
