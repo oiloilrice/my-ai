@@ -12,7 +12,7 @@ st.title("🧠 你的专属手机顾问")
 st.caption("只要你敢问 我就敢胡说八道")
 
 # 填入你的 Key
- key = st.secrets["DEEPSEEK_API_KEY"]
+key = st.secrets["DEEPSEEK_API_KEY"]
 url = "https://api.deepseek.com/chat/completions"
 headers = {
     "Authorization": "Bearer " + key,
