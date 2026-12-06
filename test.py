@@ -25,7 +25,7 @@ collection = client.get_or_create_collection(name="my_knowledge")
 
 # 2. 读取文件并存入数据库（只执行一次）
 if "db_loaded" not in st.session_state:
-    file_path = "long_knowledge.txt
+    file_path = "long_knowledge.txt"
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             long_text = f.read()
