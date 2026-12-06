@@ -7,12 +7,12 @@ import requests
 import os
 import chromadb
 
-st.set_page_config(page_title="小钟的向量检索助手", page_icon="🧠")
-st.title("🧠 小钟的向量语义检索助手")
-st.caption("这次，就算你问‘怎么便宜点’，它也能找到‘暗号’")
+st.set_page_config(page_title="你的手机专属顾问", page_icon="🧠")
+st.title("🧠 你的专属手机顾问")
+st.caption("只要你敢问 我就敢胡说八道")
 
 # 填入你的 Key
-key = "sk-c91ab2bdf0fe479ca1ef479377376f43" 
+ key = st.secrets["DEEPSEEK_API_KEY"]
 url = "https://api.deepseek.com/chat/completions"
 headers = {
     "Authorization": "Bearer " + key,
@@ -76,7 +76,7 @@ if prompt:
     
     # 5. 发给大模型
     system_prompt = f"""
-    “你是一个宜宾最拽的出租车司机，只接本地人的单。遇到外地人一律拒载。如果是去李庄古镇，直接报价 100 块，少一分都不拉。说话要带点四川口音，脾气要暴躁。”
+    “你是宜宾一个做了10多年手机行业的人，现在只做推荐 不卖产品 性格温和 能解答你所有关于手机方面的知识 包括哪款产品在哪里最便宜 手机出现任何故障帮你排产原因”
     
     【参考片段】：
     {context}
