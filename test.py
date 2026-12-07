@@ -89,12 +89,36 @@ if prompt:
     }
     
     try:
-        r = requests.post(url, headers=headers, json=data)
-        if "choices" in r.json():
-            ai_reply = r.json()["choices"][0]["message"]["content"]
-            st.chat_message("assistant").write(ai_reply)
-            st.session_state.messages.append({"role": "assistant", "content": ai_reply})
+        # 【改动 1】：加上 stream=True，告诉服务器：别等全写完，写一点发一点
+        data["stream"] = True 
+        r = requests.post(url, headers=headers, json=data, stream=True)
+
+        if r.status_code == 200:
+            # 我们定义一个“发电机”，专门负责把蹦出来的字接住
+            def generate_chunks():
+                for line in r.iter_lines():
+                    if line:
+                        decoded_line = line.decode('utf-8')
+                        if decoded_line.startswith("data: "):
+                            data_str = decoded_line[6:]
+                            if data_str != "[DONE]":
+                                try:
+                                    import json
+                                    json_data = json.loads(data_str)
+                                    delta = json_data["choices"][0]["delta"]
+                                    if "content" in delta:
+                                        # 每次蹦出来的一小段字
+                                        yield delta["content"]
+                                except:
+                                    pass
+            
+            # 【改动 2】：用 st.write_stream 把字一个个打印到屏幕上
+            full_response = st.write_stream(generate_chunks())
+            
+            # 把完整的回答存入记忆
+            st.session_state.messages.append({"role": "assistant", "content": full_response})
         else:
-            st.error(f"服务器返回错误: {r.json()}")
+            st.error(f"服务器返回错误: {r.text}")
     except Exception as e:
         st.error(f"网络开小差了: {e}")
+        
